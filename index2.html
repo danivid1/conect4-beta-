@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Conect4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">🤝 Conect4</div>
+    <nav>
+      <button class="nav-btn" data-view="homeView">Inicio</button>
+      <button class="nav-btn" data-view="profileView">Perfil</button>
+      <button class="nav-btn" data-view="requestsView">Solicitudes</button>
+      <button class="nav-btn" data-view="donationsView">Donaciones</button>
+    </nav>
+    <div class="auth-box">
+      <span id="userStatus">No has iniciado sesión</span>
+      <button id="logoutBtn" class="danger small">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HOME -->
+    <section id="homeView" class="view active">
+      <div class="hero">
+        <h1>Conecta voluntarios, empresas y ONGs</h1>
+        <p>
+          Encuentra oportunidades para ayudar, donar o colaborar con organizaciones.
+        </p>
+        <div class="hero-actions">
+          <button id="goAuthBtn" class="primary">Iniciar sesión / Registrarse</button>
+          <button id="goRegisterBtn" class="secondary">Crear perfil</button>
+        </div>
+      </div>
+
+      <h2>ONGs disponibles</h2>
+      <div id="ngoList" class="card-grid"></div>
+    </section>
+
+    <!-- AUTH -->
+    <section id="authView" class="view">
+      <div class="card auth-card">
+        <h2>Bienvenida</h2>
+        <p>Inicia sesión o crea tu cuenta para continuar.</p>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="loginTab">Iniciar sesión</button>
+          <button class="tab-btn" data-tab="registerTab">Registrarse</button>
+        </div>
+
+        <div id="loginTab" class="tab-content active">
+          <form id="loginForm" class="form">
+            <label>Correo
+              <input type="email" id="loginEmail" required />
+            </label>
+            <label>Contraseña
+              <input type="password" id="loginPassword" required />
+            </label>
+            <button type="submit" class="primary">Entrar</button>
+          </form>
+        </div>
+
+        <div id="registerTab" class="tab-content">
+          <form id="registerForm" class="form">
+            <label>Correo
+              <input type="email" id="registerEmail" required />
+            </label>
+            <label>Contraseña
+              <input type="password" id="registerPassword" required />
+            </label>
+
+            <label>Selecciona el tipo de perfil
+              <select id="registerRole" required>
+                <option value="">-- Elige una opción --</option>
+                <option value="participant">Voluntario / Participante</option>
+                <option value="company">Empresa</option>
+                <option value="ngo">ONG</option>
+              </select>
+            </label>
+
+            <button type="submit" class="primary">Continuar</button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUESTIONNAIRE -->
+    <section id="questionnaireView" class="view">
+      <div class="card">
+        <h2 id="questionnaireTitle">Cuestionario</h2>
+        <form id="questionnaireForm" class="form"></form>
+      </div>
+    </section>
+
+    <!-- PROFILE -->
+    <section id="profileView" class="view">
+      <div id="profileContainer"></div>
+    </section>
+
+    <!-- REQUESTS -->
+    <section id="requestsView" class="view">
+      <div class="card">
+        <h2>Solicitudes / Chat simulado</h2>
+        <p>
+          Aquí se muestran solicitudes enviadas a ONGs y respuestas simuladas.
+        </p>
+        <div id="requestsContainer"></div>
+      </div>
+    </section>
+
+    <!-- DONATIONS -->
+    <section id="donationsView" class="view">
+      <div class="card">
+        <h2>Donaciones</h2>
+        <div id="donationInfo">
+          <p>Selecciona una ONG desde Inicio para donar.</p>
+        </div>
+        <form id="donationForm" class="form hidden">
+          <label>Nombre de la ONG
+            <input type="text" id="donationNgoName" readonly />
+          </label>
+          <label>Monto
+            <input type="number" id="donationAmount" min="1" placeholder="Ej. 100" required />
+          </label>
+          <label>Método de pago
+            <select id="donationMethod" required>
+              <option value="">-- Selecciona --</option>
+              <option value="Tarjeta">Tarjeta</option>
+              <option value="Transferencia">Transferencia</option>
+              <option value="PayPal">PayPal</option>
+            </select>
+          </label>
+          <button type="submit" class="primary">Donar ahora</button>
+        </form>
+        <div id="donationHistory"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="apps.js"></script>
+</body>
+</html>
